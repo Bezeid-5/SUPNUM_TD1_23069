@@ -1,7 +1,7 @@
-package com.supnum.td1.controller;
+package com.supnum.td1.rest.controller;
 
-import com.supnum.td1.model.Server;
-import com.supnum.td1.service.ServerService;
+import com.supnum.td1.shared.entity.ServerEntity;  // ← Changé
+import com.supnum.td1.shared.service.ServerService; // ← Changé
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,57 +17,49 @@ public class ServerController {
         this.serverService = serverService;
     }
 
-    // Ajoutez cette méthode pour tester
-@GetMapping("/test")
-public String test() {
-    return "API Server is working! Timestamp: " + System.currentTimeMillis();
-}
+    @GetMapping("/test")
+    public String test() {
+        return "API Server is working! Timestamp: " + System.currentTimeMillis();
+    }
     
-    // POST /api/servers - Créer un serveur
     @PostMapping
-    public ResponseEntity<Server> createServer(@RequestBody Server server) {
-        Server newServer = serverService.createServer(server);
+    public ResponseEntity<ServerEntity> createServer(@RequestBody ServerEntity server) {  // ← ServerEntity
+        ServerEntity newServer = serverService.createServer(server);
         return ResponseEntity.status(HttpStatus.CREATED).body(newServer);
     }
     
-    // GET /api/servers - Lister tous les serveurs
     @GetMapping
-    public ResponseEntity<List<Server>> listServers() {
-        List<Server> servers = serverService.listServers();
+    public ResponseEntity<List<ServerEntity>> listServers() {  // ← ServerEntity
+        List<ServerEntity> servers = serverService.listServers();
         return ResponseEntity.ok(servers);
     }
     
-    // PUT /api/servers/{id}/rename - Renommer un serveur
     @PutMapping("/{id}/rename")
-    public ResponseEntity<Server> renameServer(
+    public ResponseEntity<ServerEntity> renameServer(  // ← ServerEntity
             @PathVariable Long id, 
             @RequestParam String newName) {
-        Server server = serverService.renameServer(id, newName);
+        ServerEntity server = serverService.renameServer(id, newName);
         return ResponseEntity.ok(server);
     }
     
-    // GET /api/servers/{id}/status - Récupérer le statut
     @GetMapping("/{id}/status")
     public ResponseEntity<Boolean> getServerStatus(@PathVariable Long id) {
         Boolean status = serverService.getServerStatus(id);
         return ResponseEntity.ok(status);
     }
     
-    // PUT /api/servers/{id}/start - Démarrer un serveur
     @PutMapping("/{id}/start")
-    public ResponseEntity<Server> startServer(@PathVariable Long id) {
-        Server server = serverService.startServer(id);
+    public ResponseEntity<ServerEntity> startServer(@PathVariable Long id) {  // ← ServerEntity
+        ServerEntity server = serverService.startServer(id);
         return ResponseEntity.ok(server);
     }
     
-    // PUT /api/servers/{id}/stop - Arrêter un serveur
     @PutMapping("/{id}/stop")
-    public ResponseEntity<Server> stopServer(@PathVariable Long id) {
-        Server server = serverService.stopServer(id);
+    public ResponseEntity<ServerEntity> stopServer(@PathVariable Long id) {  // ← ServerEntity
+        ServerEntity server = serverService.stopServer(id);
         return ResponseEntity.ok(server);
     }
     
-    // DELETE /api/servers/{id} - Supprimer un serveur
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteServer(@PathVariable Long id) {
         serverService.deleteServer(id);

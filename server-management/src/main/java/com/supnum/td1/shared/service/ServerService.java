@@ -1,4 +1,5 @@
-package com.supnum.td1.service;
+package com.supnum.td1.shared.service;
+
 
 import com.supnum.td1.model.Server;
 import com.supnum.td1.repository.ServerRepository;

@@ -1,10 +1,10 @@
-package com.supnum.td1.model;
+package com.supnum.td1.shared.entity;
 
 import jakarta.persistence.*;
 
 @Entity
 @Table(name = "servers")
-public class Server {
+public class ServerEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
