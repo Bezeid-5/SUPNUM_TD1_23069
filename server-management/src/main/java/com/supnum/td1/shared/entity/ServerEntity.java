@@ -15,13 +15,14 @@ public class ServerEntity {
     @Column(name = "ip_address", nullable = false, unique = true)
     private String ipAddress;
 
-    private Boolean status = false; // false = arrêté, true = démarré
+    private Boolean status = false;
 
-    // Constructeurs
-    public Server() {
+    // CORRECTION : Constructeurs sans type de retour
+    public ServerEntity() {
+        // Constructeur par défaut
     }
 
-    public Server(String name, String ipAddress) {
+    public ServerEntity(String name, String ipAddress) {
         this.name = name;
         this.ipAddress = ipAddress;
         this.status = false;
@@ -62,6 +63,6 @@ public class ServerEntity {
 
     @Override
     public String toString() {
-        return "Server{id=" + id + ", name='" + name + "', ipAddress='" + ipAddress + "', status=" + status + "}";
+        return "ServerEntity{id=" + id + ", name='" + name + "', ipAddress='" + ipAddress + "', status=" + status + "}";
     }
 }

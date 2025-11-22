@@ -1,7 +1,6 @@
 package com.supnum.td1.shared.service;
 
-
-import com.supnum.td1.model.Server;
+import com.supnum.td1.shared.entity.ServerEntity;  // ← CHANGÉ
 import com.supnum.td1.repository.ServerRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -16,63 +15,56 @@ public class ServerService {
         this.serverRepository = serverRepository;
     }
 
-    // Créer un serveur
-    public Server createServer(Server server) {
-        // S'assurer que le statut est false par défaut si non spécifié
+    // Toutes les méthodes utilisent ServerEntity maintenant
+    public ServerEntity createServer(ServerEntity server) {
         if (server.getStatus() == null) {
             server.setStatus(false);
         }
         return serverRepository.save(server);
     }
 
-    // Lister tous les serveurs
-    public List<Server> listServers() {
+    public List<ServerEntity> listServers() {
         return serverRepository.findAll();
     }
 
-    // Renommer un serveur
-    public Server renameServer(Long id, String newName) {
-        Optional<Server> optionalServer = serverRepository.findById(id);
+    public ServerEntity renameServer(Long id, String newName) {
+        Optional<ServerEntity> optionalServer = serverRepository.findById(id);
         if (optionalServer.isPresent()) {
-            Server server = optionalServer.get();
+            ServerEntity server = optionalServer.get();
             server.setName(newName);
             return serverRepository.save(server);
         }
         throw new RuntimeException("Serveur non trouvé avec l'id: " + id);
     }
 
-    // Récupérer le statut
     public Boolean getServerStatus(Long id) {
-        Optional<Server> optionalServer = serverRepository.findById(id);
+        Optional<ServerEntity> optionalServer = serverRepository.findById(id);
         if (optionalServer.isPresent()) {
             return optionalServer.get().getStatus();
         }
         throw new RuntimeException("Serveur non trouvé avec l'id: " + id);
     }
 
-    // Démarrer un serveur
-    public Server startServer(Long id) {
-        Optional<Server> optionalServer = serverRepository.findById(id);
+    public ServerEntity startServer(Long id) {
+        Optional<ServerEntity> optionalServer = serverRepository.findById(id);
         if (optionalServer.isPresent()) {
-            Server server = optionalServer.get();
-            server.setStatus(true); // true = démarré
+            ServerEntity server = optionalServer.get();
+            server.setStatus(true);
             return serverRepository.save(server);
         }
         throw new RuntimeException("Serveur non trouvé avec l'id: " + id);
     }
 
-    // Arrêter un serveur
-    public Server stopServer(Long id) {
-        Optional<Server> optionalServer = serverRepository.findById(id);
+    public ServerEntity stopServer(Long id) {
+        Optional<ServerEntity> optionalServer = serverRepository.findById(id);
         if (optionalServer.isPresent()) {
-            Server server = optionalServer.get();
-            server.setStatus(false); // false = arrêté
+            ServerEntity server = optionalServer.get();
+            server.setStatus(false);
             return serverRepository.save(server);
         }
         throw new RuntimeException("Serveur non trouvé avec l'id: " + id);
     }
 
-    // Supprimer un serveur
     public void deleteServer(Long id) {
         if (serverRepository.existsById(id)) {
             serverRepository.deleteById(id);
@@ -81,8 +73,7 @@ public class ServerService {
         }
     }
 
-    // Méthode supplémentaire pour récupérer par ID
-    public Server getServerById(Long id) {
+    public ServerEntity getServerById(Long id) {
         return serverRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Serveur non trouvé avec l'id: " + id));
     }

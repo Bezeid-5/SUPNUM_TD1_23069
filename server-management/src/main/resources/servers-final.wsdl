@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:tns="http://supnum.td1/soap"
+                  targetNamespace="http://supnum.td1/soap">
+
+    <wsdl:types>
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                   targetNamespace="http://supnum.td1/soap"
+                   elementFormDefault="qualified">
+            
+            <xs:element name="createServerRequest">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="name" type="xs:string"/>
+                        <xs:element name="ipAddress" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+
+            <xs:element name="createServerResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="server">
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="id" type="xs:long"/>
+                                    <xs:element name="name" type="xs:string"/>
+                                    <xs:element name="ipAddress" type="xs:string"/>
+                                    <xs:element name="status" type="xs:boolean"/>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:schema>
+    </wsdl:types>
+
+    <wsdl:message name="createServerRequest">
+        <wsdl:part element="tns:createServerRequest" name="parameters"/>
+    </wsdl:message>
+
+    <wsdl:message name="createServerResponse">
+        <wsdl:part element="tns:createServerResponse" name="parameters"/>
+    </wsdl:message>
+
+    <wsdl:portType name="ServersPort">
+        <wsdl:operation name="createServer">
+            <wsdl:input message="tns:createServerRequest"/>
+            <wsdl:output message="tns:createServerResponse"/>
+        </wsdl:operation>
+    </wsdl:portType>
+
+    <wsdl:binding name="ServersBinding" type="tns:ServersPort">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="createServer">
+            <soap:operation soapAction=""/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+
+    <wsdl:service name="ServersService">
+        <wsdl:port binding="tns:ServersBinding" name="ServersPort">
+            <soap:address location="http://localhost:8080/ws"/>
+        </wsdl:port>
+    </wsdl:service>
+</wsdl:definitions>
